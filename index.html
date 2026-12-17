@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turbo Kingdom Racer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">🏁</span><div><strong>TURBO KINGDOM</strong><small>ARCADE GRAND PRIX</small></div></div>
+      <div class="best">BEST <b id="bestScore">0</b></div>
+    </header>
+
+    <section class="game-shell">
+      <div class="hud">
+        <div class="hud-item"><small>SPEED</small><strong><span id="speed">0</span><em> km/h</em></strong></div>
+        <div class="hud-item"><small>SCORE</small><strong id="score">0</strong></div>
+        <div class="hud-item"><small>LAP</small><strong id="lap">1 <em>/ 3</em></strong></div>
+        <div class="hud-item"><small>LEVEL</small><strong id="level">1</strong></div>
+      </div>
+
+      <div class="track-wrap">
+        <canvas id="gameCanvas" width="900" height="560" aria-label="Racing game"></canvas>
+
+        <div class="overlay" id="homeScreen">
+          <div class="panel">
+            <div class="eyebrow">MUSHROOM CUP • SEASON 01</div>
+            <h1>READY, SET,<br><span>RACE!</span></h1>
+            <p>Race through the kingdom, dodge rival karts, collect coins and reach the finish line.</p>
+            <button id="startBtn" class="primary">▶ PLAY NOW</button>
+            <div class="help">← → STEER &nbsp; • &nbsp; ↑ ACCELERATE &nbsp; • &nbsp; ↓ BRAKE</div>
+          </div>
+        </div>
+
+        <div class="overlay hidden" id="countdownScreen">
+          <div class="count-number" id="countNumber">3</div>
+          <div class="count-label">GET READY!</div>
+        </div>
+
+        <div class="overlay hidden" id="endScreen">
+          <div class="panel">
+            <div class="eyebrow" id="endEyebrow">RACE COMPLETE</div>
+            <h2 id="endTitle">GREAT RACE!</h2>
+            <p id="endMessage">Your score: 0</p>
+            <button id="restartBtn" class="primary">↻ RACE AGAIN</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-hint"><span class="key">←</span><span class="key">→</span><span>STEER</span></div>
+        <div class="control-hint"><span class="key">↑</span><span>ACCELERATE</span></div>
+        <div class="control-hint"><span class="key">↓</span><span>BRAKE</span></div>
+        <div class="actions">
+          <button id="pauseBtn" class="secondary" disabled>Ⅱ PAUSE</button>
+          <button id="soundBtn" class="secondary">🔊 SOUND ON</button>
+        </div>
+      </div>
+    </section>
+    <footer>Unofficial fan-style arcade demo • Original characters and graphics • Built with HTML, CSS, JavaScript & jQuery</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
